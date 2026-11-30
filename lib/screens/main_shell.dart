@@ -18,11 +18,13 @@ class _MainShellState extends State<MainShell> {
 
   static const _titles = ['Dashboard', 'Rooms', 'Book', 'Account'];
 
-  final _pages = const [
-    DashboardPage(),
-    RoomListPage(),
-    BookingPage(),
-    AccountPage(),
+  void _goTo(int index) => setState(() => _index = index);
+
+  List<Widget> get _pages => [
+    DashboardPage(onNavigate: _goTo),
+    const RoomListPage(),
+    const BookingPage(),
+    const AccountPage(),
   ];
 
   @override
@@ -52,7 +54,7 @@ class _MainShellState extends State<MainShell> {
               title: const Text('Dashboard'),
               onTap: () {
                 Navigator.pop(context);
-                setState(() => _index = 0);
+                _goTo(0);
               },
             ),
             ListTile(
@@ -60,7 +62,7 @@ class _MainShellState extends State<MainShell> {
               title: const Text('Rooms'),
               onTap: () {
                 Navigator.pop(context);
-                setState(() => _index = 1);
+                _goTo(1);
               },
             ),
             ListTile(
@@ -68,7 +70,7 @@ class _MainShellState extends State<MainShell> {
               title: const Text('Book'),
               onTap: () {
                 Navigator.pop(context);
-                setState(() => _index = 2);
+                _goTo(2);
               },
             ),
             ListTile(
@@ -76,7 +78,7 @@ class _MainShellState extends State<MainShell> {
               title: const Text('Account'),
               onTap: () {
                 Navigator.pop(context);
-                setState(() => _index = 3);
+                _goTo(3);
               },
             ),
             const Divider(),
@@ -99,7 +101,7 @@ class _MainShellState extends State<MainShell> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
+        onDestinationSelected: _goTo,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.dashboard_outlined),

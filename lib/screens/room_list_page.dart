@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/harbor_theme.dart';
+import '../widgets/harbor_photo.dart';
 
 enum RoomType { any, single, double, deluxe, suite, family }
 
@@ -12,6 +13,7 @@ class _Room {
     required this.amenities,
     required this.subtitle,
     required this.details,
+    required this.image,
   });
 
   final String name;
@@ -20,6 +22,7 @@ class _Room {
   final Set<String> amenities;
   final String subtitle;
   final String details;
+  final String image;
 }
 
 class RoomListPage extends StatefulWidget {
@@ -35,7 +38,12 @@ class _RoomListPageState extends State<RoomListPage> {
   final Set<String> _selectedAmenities = {};
   final Set<int> _expandedIndexes = {};
 
-  static const _amenityOptions = ['Wi-Fi', 'Breakfast', 'Parking', 'Pool'];
+  static const _amenityOptions = [
+    'Wi-Fi',
+    'Breakfast',
+    'Parking',
+    'Pool',
+  ];
 
   static const _rooms = [
     _Room(
@@ -44,7 +52,9 @@ class _RoomListPageState extends State<RoomListPage> {
       price: 120,
       amenities: {'Wi-Fi'},
       subtitle: 'Cozy rest for solo travellers',
-      details: 'One twin bed, work desk, and soft coastal lighting. Ideal for short stays.',
+      details:
+          'One twin bed, work desk, and soft coastal lighting. Ideal for short stays.',
+      image: 'assets/images/room_single.jpg',
     ),
     _Room(
       name: 'Breeze Double',
@@ -52,7 +62,9 @@ class _RoomListPageState extends State<RoomListPage> {
       price: 180,
       amenities: {'Wi-Fi', 'Breakfast'},
       subtitle: 'Soft light and quiet nights',
-      details: 'Queen bed, breakfast for two, and a calm room facing the garden court.',
+      details:
+          'Queen bed, breakfast for two, and a calm room facing the garden court.',
+      image: 'assets/images/room_double.jpg',
     ),
     _Room(
       name: 'Harbor Deluxe',
@@ -60,7 +72,9 @@ class _RoomListPageState extends State<RoomListPage> {
       price: 260,
       amenities: {'Wi-Fi', 'Breakfast', 'Parking'},
       subtitle: 'Spacious calm with parking included',
-      details: 'King bed, lounge corner, complimentary parking, and premium toiletries.',
+      details:
+          'King bed, lounge corner, complimentary parking, and premium toiletries.',
+      image: 'assets/images/room_deluxe.jpg',
     ),
     _Room(
       name: 'Azure Suite',
@@ -68,7 +82,9 @@ class _RoomListPageState extends State<RoomListPage> {
       price: 420,
       amenities: {'Wi-Fi', 'Breakfast', 'Parking', 'Pool'},
       subtitle: 'Luxury suite facing the ocean',
-      details: 'Separate living area, ocean view, pool access, and evening turndown service.',
+      details:
+          'Separate living area, ocean view, pool access, and evening turndown service.',
+      image: 'assets/images/room_suite.jpg',
     ),
     _Room(
       name: 'Family Tide',
@@ -76,7 +92,9 @@ class _RoomListPageState extends State<RoomListPage> {
       price: 340,
       amenities: {'Wi-Fi', 'Breakfast', 'Pool'},
       subtitle: 'Room for the whole crew',
-      details: 'Two connected sleeping areas, kids amenities, and shared pool access.',
+      details:
+          'Two connected sleeping areas, kids amenities, and shared pool access.',
+      image: 'assets/images/room_family.jpg',
     ),
   ];
 
@@ -104,23 +122,6 @@ class _RoomListPageState extends State<RoomListPage> {
         return 'Suite';
       case RoomType.family:
         return 'Family';
-    }
-  }
-
-  IconData _roomIcon(RoomType type) {
-    switch (type) {
-      case RoomType.any:
-        return Icons.hotel;
-      case RoomType.single:
-        return Icons.person_outline;
-      case RoomType.double:
-        return Icons.people_outline;
-      case RoomType.deluxe:
-        return Icons.king_bed_outlined;
-      case RoomType.suite:
-        return Icons.villa_outlined;
-      case RoomType.family:
-        return Icons.family_restroom;
     }
   }
 
@@ -245,13 +246,7 @@ class _RoomListPageState extends State<RoomListPage> {
                     headerBuilder: (context, isExpanded) {
                       final room = rooms[i];
                       return ListTile(
-                        leading: CircleAvatar(
-                          backgroundColor: HarborColors.foam,
-                          child: Icon(
-                            _roomIcon(room.type),
-                            color: HarborColors.oceanDeep,
-                          ),
-                        ),
+                        leading: HarborThumb(asset: room.image),
                         title: Text(
                           room.name,
                           style: const TextStyle(fontWeight: FontWeight.w600),
@@ -267,35 +262,30 @@ class _RoomListPageState extends State<RoomListPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Container(
-                            width: double.infinity,
-                            height: 100,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(12),
-                              gradient: const LinearGradient(
-                                colors: [
-                                  HarborColors.oceanDeep,
-                                  HarborColors.sea,
-                                ],
-                              ),
-                            ),
-                            child: const Icon(
-                              Icons.hotel_class,
-                              color: Colors.white,
-                              size: 40,
-                            ),
+                          HarborPhoto(
+                            asset: rooms[i].image,
+                            borderRadius: 12,
                           ),
-                          const SizedBox(height: 12),
+                          const SizedBox(height: 14),
+                          const Text(
+                            'Description',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          const SizedBox(height: 4),
                           Text(
                             rooms[i].details,
                             style: const TextStyle(height: 1.4),
                           ),
-                          const SizedBox(height: 8),
-                          Text(
-                            'Facilities: ${rooms[i].amenities.join(', ')}',
-                            style: const TextStyle(
-                              color: HarborColors.muted,
-                              fontWeight: FontWeight.w500,
+                          const SizedBox(height: 12),
+                          const Text(
+                            'Facilities',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          const SizedBox(height: 4),
+                          ...rooms[i].amenities.map(
+                            (amenity) => Padding(
+                              padding: const EdgeInsets.only(bottom: 2),
+                              child: Text('•  $amenity'),
                             ),
                           ),
                         ],

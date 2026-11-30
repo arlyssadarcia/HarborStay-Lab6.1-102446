@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../theme/harbor_theme.dart';
+import '../widgets/harbor_photo.dart';
 
 class DashboardPage extends StatefulWidget {
-  const DashboardPage({super.key});
+  const DashboardPage({super.key, this.onNavigate});
+
+  /// Shell tab indexes: 0 Home, 1 Rooms, 2 Book, 3 Account
+  final ValueChanged<int>? onNavigate;
 
   @override
   State<DashboardPage> createState() => _DashboardPageState();
@@ -60,40 +64,47 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
         const SizedBox(height: 6),
         const Text(
-          'Harbor Stay — calm luxury by the coast.',
+          'Harbor Stay, calm luxury by the coast.',
           style: TextStyle(color: HarborColors.muted),
         ),
         const SizedBox(height: 20),
         Card(
           clipBehavior: Clip.antiAlias,
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                colors: [HarborColors.oceanDeep, HarborColors.sea],
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const HarborPhoto(
+                asset: 'assets/images/hotel_banner.jpg',
+                kind: HarborPhotoKind.banner,
               ),
-            ),
-            child: const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.sailing, color: Colors.white, size: 36),
-                SizedBox(height: 10),
-                Text(
-                  'Harbor Stay',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                    fontWeight: FontWeight.w700,
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [HarborColors.oceanDeep, HarborColors.sea],
                   ),
                 ),
-                SizedBox(height: 6),
-                Text(
-                  'Ocean-view rooms, coastal dining, and quiet mornings.',
-                  style: TextStyle(color: Colors.white70),
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Harbor Stay',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 22,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    SizedBox(height: 6),
+                    Text(
+                      'Ocean-view rooms, coastal dining, and quiet mornings.',
+                      style: TextStyle(color: Colors.white70),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 16),
@@ -103,11 +114,7 @@ class _DashboardPageState extends State<DashboardPage> {
               child: _QuickCard(
                 icon: Icons.king_bed_outlined,
                 label: 'Browse rooms',
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Open the Rooms tab below')),
-                  );
-                },
+                onTap: () => widget.onNavigate?.call(1),
               ),
             ),
             const SizedBox(width: 12),
@@ -115,11 +122,7 @@ class _DashboardPageState extends State<DashboardPage> {
               child: _QuickCard(
                 icon: Icons.event_available_outlined,
                 label: 'Book a stay',
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Open the Book tab below')),
-                  );
-                },
+                onTap: () => widget.onNavigate?.call(2),
               ),
             ),
           ],
@@ -200,6 +203,20 @@ class _DashboardPageState extends State<DashboardPage> {
                 ),
               ],
             ),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const HarborPhoto(asset: 'assets/images/lobby.jpg'),
+              const ListTile(
+                title: Text('Lobby & arrival'),
+                subtitle: Text('Warm wood, soft light, coastal calm'),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 24),
